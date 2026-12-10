@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ashen Crown – Küllerin Tahtı</title>
+<meta name="claude:search" content="Mobil öncelikli karanlık fantastik RPG. Sınıf seç, karakter oluştur, açılış hikâyesini oku ve oyun merkezinde ilerle. Kül parçacıkları, siyah güneş ve eskitilmiş altın arayüzle sinematik bir menü sunar. Üç kayıt slotu vardır. Dark fantasy, Diablo ve Dark Souls tarzı mobil RPG.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0908;--ash:#d8d2c6;--dim:#8d857a;--gold:#b8893a;--gold2:#e0b765;--blood:#9a1f1f;--arc:#7a4fb8;--smoke:#17140f;--line:#4a3a1e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;background:var(--bg)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+#root{height:100%}
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden;font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;line-height:1.4;color:var(--ash);background:radial-gradient(120% 60% at 50% 0%,#241a14 0,#0d0b09 55%,#050403 100%)}
+.fog{position:absolute;inset:auto -20% 0 -20%;height:45%;background:radial-gradient(60% 70% at 30% 80%,rgba(160,150,135,.13),transparent 70%),radial-gradient(50% 60% at 75% 70%,rgba(120,110,100,.1),transparent 70%);animation:drift 24s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translateX(12%)}}
+.ember{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#e0a45a;box-shadow:0 0 6px #d9822b;opacity:0;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}10%{opacity:.9}100%{opacity:0;transform:translate(30px,-90vh)}}
+.calm .ember,.calm .fog,.calm .sun{animation:none}
+.calm .ember{display:none}
+@media (prefers-reduced-motion:reduce){.ember{display:none}.fog,.sun,.scr,.line{animation:none!important}}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:18px 18px 12px;overflow-y:auto;animation:fin .6s ease both}
+@keyframes fin{from{opacity:0;transform:translateY(12px)}}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;margin:0;font-weight:800}
+.logo{font-size:40px;letter-spacing:.12em;text-align:center;color:var(--gold2);text-shadow:0 0 22px rgba(154,31,31,.7),0 2px 0 #000}
+.sub{font-family:Cinzel,serif;text-align:center;color:var(--dim);letter-spacing:.35em;font-size:13px;margin-top:6px}
+.sun{animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.8;transform:scale(1.03)}}
+.btn{min-height:52px;width:100%;padding:12px 16px;border:1px solid var(--gold);border-radius:3px;background:linear-gradient(#2c2218,#110d09);color:var(--ash);font:700 15px Cinzel,serif;letter-spacing:.1em;box-shadow:inset 0 0 0 3px #0a0908,inset 0 0 0 4px var(--line),0 4px 14px #000;cursor:pointer;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.98);filter:brightness(1.3)}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.red{border-color:#b32b2b;background:linear-gradient(#521616,#1c0707)}
+.btn.sm{min-height:44px;width:auto;font-size:13px;padding:8px 14px}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.panel{border:1px solid var(--line);border-radius:4px;background:linear-gradient(rgba(34,27,19,.9),rgba(14,11,8,.92));padding:14px;box-shadow:inset 0 0 30px #000}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.muted{color:var(--dim)}
+.bar{height:12px;background:#050403;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;transition:transform .5s;transform-origin:left;width:100%}
+.lab{font:600 13px Cinzel,serif;width:78px;color:var(--dim)}
+.cls{min-width:0;flex:0 0 100%;scroll-snap-align:center}
+.pick{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.tab{flex:1;min-height:44px;border:1px solid var(--line);background:#0e0b08;color:var(--dim);font:700 12px Cinzel,serif;border-radius:3px}
+.tab[aria-pressed=true]{border-color:var(--gold2);color:var(--gold2);background:#241a0f}
+input[type=text]{width:100%;min-height:48px;background:#050403;border:1px solid var(--gold);color:var(--ash);font:600 19px 'Cormorant Garamond',serif;padding:8px 12px;border-radius:3px}
+.line{margin:0 0 16px;font-size:21px;animation:fin 1.2s ease both}
+.nav{position:absolute;left:0;right:0;bottom:0;display:flex;background:#0b0906;border-top:1px solid var(--gold)}
+.nav button{flex:1;min-height:58px;border:0;background:none;color:var(--dim);font:700 11px Cinzel,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.nav button[aria-current=page]{color:var(--gold2);background:linear-gradient(#241a0f,#0b0906)}
+.tile{min-height:76px;border:1px dashed var(--line);border-radius:4px;color:var(--dim);font:700 12px Cinzel,serif;background:#0e0b08;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:.7}
+.toast{position:absolute;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:9;padding:12px;background:#1b1209;border:1px solid var(--gold);text-align:center;animation:fin .4s ease both}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+const {createElement:h,useReducer,useEffect,useState,useRef}=React;
+
+/* ===== data ===== */
+const CLASSES={
+ warrior:{n:'Savaşçı',c:'#b8893a',d:'Düşmüş krallıkların zırhını taşıyan son hat. Yüksek can ve savunmayla en ağır darbeyi karşılar.',s:{hp:140,mp:30,atk:14,def:14,agi:6,crit:5}},
+ rogue:{n:'Gölge Avcısı',c:'#9a1f1f',d:'Karanlıkta iz süren, hızlı ve ölümcül. Çeviklik ve kritik vuruşla tek hamlede işi bitirir.',s:{hp:95,mp:50,atk:12,def:7,agi:15,crit:18}},
+ mage:{n:'Büyücü',c:'#7a4fb8',d:'Kadim mührün fısıltısını duyan bilge. Geniş mana havuzuyla element ve karanlık büyüleri yönetir.',s:{hp:80,mp:120,atk:16,def:5,agi:9,crit:10}}
+};
+const MAXS={hp:150,mp:120,atk:20,def:16,agi:16,crit:20};
+const STAT_LABEL={hp:'Sağlık',mp:'Mana',atk:'Saldırı',def:'Savunma',agi:'Çeviklik',crit:'Kritik %'};
+const REGION={id:'kul-vadisi',n:'Kül Vadisi',d:'Yanmış kemiklerin ve soğuk küllerin vadisi.'};
+const STORY=[
+ 'Yedi krallık bir zamanlar tek bir mührün gölgesinde barış içinde yaşadı.',
+ 'Mühür kırıldı. Ölüler mezarlarından kalktı, surlar külün altında kaldı.',
+ 'Gökyüzünde artık gün ışığı yok. Yalnızca siyah bir güneş asılı duruyor.',
+ 'Sen uyandığında yanında kimse yoktu. Adını hatırlıyorsun, geçmişini değil.',
+ 'Son muhafızsın. Küllerin tahtına giden yol Kül Vadisi’nden başlıyor.'
+];
+const OMENS=['Siyah güneşin altında kuzgunlar sessizce daireler çiziyor.','Uzaklarda çürümüş bir çan tek kez çaldı.','Rüzgâr külleri kıpırdatıyor; biri seni izliyor.','Toprağın altında eski bir kalp atışı duyuluyor.','Sis, yıkık bir surun gölgesini yutuyor.'];
+
+/* ===== engine ===== */
+const SAVE_V=1;
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function mkPlayer(d){const c=CLASSES[d.cls].s;return{name:(d.name||'').trim()||'Adsız Muhafız',cls:d.cls,level:1,xp:0,xpNext:100,hp:c.hp,mp:c.mp,maxHp:c.hp,maxMp:c.mp,atk:c.atk,def:c.def,agi:c.agi,crit:c.crit,points:0,gold:0,region:REGION.id,equipment:{},inventory:[],quests:{main:'seal'},flags:{}}}
+function migrate(d){if(!d||typeof d!=='object'||!d.player)return null;let v=d.v||0;if(v>SAVE_V)return null;if(v<1){d.player.equipment=d.player.equipment||{};d.player.inventory=d.player.inventory||[];d.player.flags=d.player.flags||{};d.player.quests=d.player.quests||{main:'seal'};d.player.points=d.player.points||0;d.player.gold=d.player.gold||0;d.v=1}return d}
+
+/* ===== persist ===== */
+const mem={};let LS=null;try{LS=window.localStorage;LS.setItem('_t','1');LS.removeItem('_t')}catch(e){LS=null}
+const store={persistent:!!LS,
+ get(k){try{return{ok:true,v:LS?LS.getItem(k):(k in mem?mem[k]:null)}}catch(e){return{ok:false}}},
+ set(k,v){mem[k]=v;try{if(LS)LS.setItem(k,v);return true}catch(e){return false}},
+ del(k){delete mem[k];try{if(LS)LS.removeItem(k)}catch(e){}}};
+const sk=i=>'ashen:slot:'+i;
+function readSlot(i){const r=store.get(sk(i));if(!r.ok)return{st:'error'};if(r.v==null)return{st:'empty'};try{const d=migrate(JSON.parse(r.v));return d?{st:'ok',d}:{st:'corrupt'}}catch(e){return{st:'corrupt'}}}
+const readSlots=()=>[1,2,3].map(readSlot);
+function writeSlot(i,s){return store.set(sk(i),JSON.stringify({v:SAVE_V,player:s.player,seed:s.seed,step:s.step,t:Date.now()}))}
+function readSettings(){const r=store.get('ashen:settings');try{return Object.assign({calm:false},r.v?JSON.parse(r.v):{})}catch(e){return{calm:false}}}
+
+/* ===== store ===== */
+function reduce(s,a){switch(a.t){
+ case'go':return{...s,screen:a.screen,mode:a.mode||s.mode,toast:null,confirm:null,slots:readSlots()};
+ case'draft':return{...s,draft:{...s.draft,...a.p}};
+ case'confirm':return{...s,confirm:a.c};
+ case'begin':return{...s,slot:a.slot,player:mkPlayer(s.draft),seed:a.seed,step:0,screen:'story',confirm:null};
+ case'load':return{...s,slot:a.slot,player:a.d.player,seed:a.d.seed,step:a.d.step||0,screen:a.d.player.flags.intro?'hub':'story'};
+ case'intro':return{...s,screen:'hub',player:{...s.player,flags:{...s.player.flags,intro:true}}};
+ case'omen':{const r=rng(s.seed+s.step*7919)();return{...s,step:s.step+1,toast:OMENS[Math.floor(r*OMENS.length)]}}
+ case'del':store.del(sk(a.i));return{...s,slots:readSlots(),confirm:null,toast:'Kayıt silindi.'};
+ case'set':{const st={...s.settings,...a.p};store.set('ashen:settings',JSON.stringify(st));return{...s,settings:st}}
+ case'toast':return{...s,toast:a.m};
+ default:return s}}
+const init=()=>({screen:'title',mode:'new',slots:readSlots(),slot:null,player:null,seed:0,step:0,settings:readSettings(),draft:{cls:'warrior',name:''},toast:null,confirm:null});
+
+/* ===== ui ===== */
+const Portrait=({cls,size=120})=>{const c=CLASSES[cls].c;return h('svg',{viewBox:'0 0 100 100',width:size,height:size,'aria-hidden':true},
+ h('defs',null,h('radialGradient',{id:'pg'+cls,cx:'50%',cy:'35%',r:'70%'},h('stop',{offset:'0',stopColor:c,stopOpacity:.55}),h('stop',{offset:'1',stopColor:'#050403'}))),
+ h('rect',{width:100,height:100,rx:6,fill:'url(#pg'+cls+')'}),
+ h('path',{d:'M10 100C14 70 30 62 50 62s36 8 40 38z',fill:'#16120e',stroke:c,strokeWidth:1.2}),
+ h('path',{d:'M26 52C26 22 38 12 50 12s24 10 24 40c0 8-6 16-24 16S26 60 26 52z',fill:'#0c0a08',stroke:c,strokeWidth:1.2}),
+ h('ellipse',{cx:50,cy:46,rx:13,ry:15,fill:'#050403'}),
+ cls==='warrior'&&h('g',null,h('path',{d:'M50 6v22M42 12h16',stroke:c,strokeWidth:3}),h('path',{d:'M36 44h28',stroke:c,strokeWidth:2})),
+ cls==='rogue'&&h('g',null,h('circle',{cx:44,cy:46,r:2,fill:'#d33'}),h('circle',{cx:56,cy:46,r:2,fill:'#d33'}),h('path',{d:'M74 70l14-18-4 22z',fill:c})),
+ cls==='mage'&&h('g',null,h('circle',{cx:50,cy:80,r:7,fill:c,opacity:.9}),h('circle',{cx:50,cy:80,r:12,fill:'none',stroke:c,opacity:.4}),h('circle',{cx:45,cy:46,r:2,fill:'#c9f'}),h('circle',{cx:55,cy:46,r:2,fill:'#c9f'}))
+)};
+const Bar=({v,max,color,label})=>h('div',{className:'row'},label&&h('span',{className:'lab'},label),h('div',{className:'bar sp',role:'progressbar','aria-valuenow':v,'aria-valuemax':max},h('i',{style:{background:color,transform:'scaleX('+Math.min(1,v/max)+')'}})),h('span',{className:'muted',style:{minWidth:46,textAlign:'right',fontSize:15}},v));
+const Btn=({cls='',...p})=>h('button',{...p,className:'btn '+cls});
+const EMB=Array.from({length:14},(_,i)=>({left:(i*37+11)%100,dur:7+(i*5)%7,del:-(i*3)%9}));
+const Atmos=()=>h('div',{'aria-hidden':true,style:{position:'absolute',inset:0,pointerEvents:'none'}},h('div',{className:'fog'}),EMB.map((e,i)=>h('span',{key:i,className:'ember',style:{left:e.left+'%',animationDuration:e.dur+'s',animationDelay:e.del+'s'}})));
+
+function Title({s,d}){const any=s.slots.some(x=>x.st==='ok');
+ return h('div',{className:'scr',style:{justifyContent:'space-between'}},
+  h('div',{style:{marginTop:28}},
+   h('svg',{className:'sun',viewBox:'0 0 200 200',width:190,height:190,style:{display:'block',margin:'0 auto'},'aria-hidden':true},
+    h('defs',null,h('radialGradient',{id:'sg'},h('stop',{offset:'.55',stopColor:'#000'}),h('stop',{offset:'.62',stopColor:'#9a1f1f',stopOpacity:.9}),h('stop',{offset:'1',stopColor:'#9a1f1f',stopOpacity:0}))),
+    h('circle',{cx:100,cy:100,r:98,fill:'url(#sg)'}),h('circle',{cx:100,cy:100,r:54,fill:'#000',stroke:'#e0b765',strokeWidth:1.5}),
+    h('path',{d:'M62 118l8-30 15 16 15-26 15 26 15-16 8 30z',fill:'none',stroke:'#e0b765',strokeWidth:2.5,strokeLinejoin:'round'})),
+   h('h1',{className:'logo'},'ASHEN CROWN'),h('div',{className:'sub'},'KÜLLERİN TAHTI')),
+  h('div',{className:'stack',style:{marginBottom:14}},
+   h(Btn,{onClick:()=>d({t:'go',screen:'create',mode:'new'})},'YENİ OYUN'),
+   h(Btn,{disabled:!any,onClick:()=>d({t:'go',screen:'slots',mode:'continue'})},'OYUNA DEVAM ET'),
+   h(Btn,{onClick:()=>d({t:'go',screen:'settings'})},'AYARLAR'),
+   !any&&h('div',{className:'muted',style:{textAlign:'center',fontSize:15}},'Kayıtlı oyun yok. Yeni bir yolculuk başlat.')))}
+
+function Create({s,d}){const cl=s.draft.cls;const c=CLASSES[cl];
+ return h('div',{className:'scr'},
+  h('h2',{style:{textAlign:'center',color:'var(--gold2)',fontSize:22}},'Muhafızını Seç'),
+  h('div',{className:'row',style:{margin:'14px 0'}},Object.keys(CLASSES).map(k=>h('button',{key:k,className:'tab','aria-pressed':cl===k,onClick:()=>d({t:'draft',p:{cls:k}})},CLASSES[k].n.toUpperCase()))),
+  h('div',{className:'panel stack',key:cl,style:{animation:'fin .4s ease both'}},
+   h('div',{className:'row'},h(Portrait,{cls:cl,size:104}),h('div',null,h('h3',{style:{color:c.c==='#7a4fb8'?'#b995e8':c.c,fontSize:22}},c.n),h('div',{className:'muted',style:{fontSize:16,marginTop:4}},c.d))),
+   Object.keys(c.s).map(k=>h(Bar,{key:k,label:STAT_LABEL[k],v:c.s[k],max:MAXS[k],color:k==='hp'?'#9a1f1f':k==='mp'?'#4a6fb8':'linear-gradient(90deg,#7a5a22,#e0b765)'}))),
+  h('label',{style:{margin:'16px 0 6px',fontFamily:'Cinzel,serif',fontSize:13,color:'var(--dim)'},htmlFor:'nm'},'Karakter adı'),
+  h('input',{id:'nm',type:'text',maxLength:16,placeholder:'Adsız Muhafız',value:s.draft.name,onChange:e=>d({t:'draft',p:{name:e.target.value}})}),
+  h('div',{className:'sp'}),
+  h('div',{className:'row',style:{marginTop:16}},h(Btn,{cls:'sm',onClick:()=>d({t:'go',screen:'title'})},'GERİ'),h(Btn,{onClick:()=>d({t:'go',screen:'slots',mode:'new'})},'ONAYLA')))}
+
+function Slots({s,d}){const isNew=s.mode==='new';const cf=s.confirm;
+ const pick=i=>{const x=s.slots[i];
+  if(isNew){if(x.st==='empty'||(cf&&cf.k==='over'&&cf.i===i)){d({t:'begin',slot:i+1,seed:(Date.now()%2147483647)})}else d({t:'confirm',c:{k:'over',i}})}
+  else if(x.st==='ok')d({t:'load',slot:i+1,d:x.d});
+  else d({t:'toast',m:x.st==='corrupt'?'Bu kayıt bozuk. Silinmedi; Yeni Oyun ile üzerine yazabilir veya silebilirsin.':'Kayıt okunamadı. Tekrar dene.'})};
+ return h('div',{className:'scr'},
+  h('h2',{style:{textAlign:'center',color:'var(--gold2)',fontSize:22,marginBottom:6}},isNew?'Kayıt Yuvası Seç':'Kayıtlı Oyunlar'),
+  h('div',{className:'muted',style:{textAlign:'center',marginBottom:14,fontSize:16}},isNew?'Dolu bir yuvayı seçersen onay istenir.':'Devam etmek istediğin yuvaya dokun.'),
+  !store.persistent&&h('div',{className:'panel',style:{borderColor:'var(--blood)',marginBottom:12,fontSize:16}},'Bu ortamda kalıcı depolama kapalı. Kayıtlar sayfa yenilenince kaybolur.'),
+  h('div',{className:'stack'},s.slots.map((x,i)=>{const p=x.d&&x.d.player;const ask=cf&&cf.i===i;
+   return h('div',{key:i,className:'panel'},
+    h('button',{className:'row',style:{width:'100%',minHeight:64,background:'none',border:0,color:'inherit',textAlign:'left',padding:0,font:'inherit'},onClick:()=>pick(i)},
+     p?h(Portrait,{cls:p.cls,size:56}):h('div',{style:{width:56,height:56,border:'1px dashed var(--line)',borderRadius:4}}),
+     h('div',{className:'sp'},h('div',{style:{fontFamily:'Cinzel,serif',fontSize:15,color:'var(--gold2)'}},'Yuva '+(i+1)),
+      h('div',{className:'muted'},x.st==='ok'?p.name+' · '+CLASSES[p.cls].n+' · Sv. '+p.level:x.st==='empty'?'Boş':x.st==='corrupt'?'Bozuk kayıt':'Okunamadı'))),
+    ask&&cf.k==='over'&&h('div',{style:{color:'#e07a7a',marginTop:8}},'Bu yuvanın üzerine yazılacak. Onaylamak için yuvaya tekrar dokun.'),
+    ask&&cf.k==='del'&&h('div',{className:'row',style:{marginTop:8}},h('span',{className:'sp',style:{color:'#e07a7a'}},'Kayıt kalıcı olarak silinsin mi?'),h(Btn,{cls:'sm red',onClick:()=>d({t:'del',i:i+1})},'SİL')),
+    x.st!=='empty'&&!ask&&h('div',{style:{marginTop:8,textAlign:'right'}},h(Btn,{cls:'sm',onClick:()=>d({t:'confirm',c:{k:'del',i}})},'KAYDI SİL')))})),
+  h('div',{className:'sp'}),h('div',{style:{marginTop:16}},h(Btn,{cls:'sm',onClick:()=>d({t:'go',screen:isNew?'create':'title'})},'GERİ')))}
+
+function Story({s,d}){const[n,setN]=useState(1);const end=n>=STORY.length;
+ return h('div',{className:'scr',style:{justifyContent:'center',background:'radial-gradient(80% 50% at 50% 30%,rgba(154,31,31,.18),transparent)'},onClick:()=>!end&&setN(n+1)},
+  h('div',{style:{textAlign:'center',marginBottom:28,opacity:.9},'aria-hidden':true},h(Portrait,{cls:s.player.cls,size:84})),
+  STORY.slice(0,n).map((t,i)=>h('p',{key:i,className:'line',style:{opacity:i===n-1?1:.55}},t)),
+  h('div',{style:{marginTop:20},onClick:e=>e.stopPropagation()},
+   end?h(Btn,{onClick:()=>d({t:'intro'})},'YOLCULUĞA BAŞLA'):h('div',{className:'row'},h('span',{className:'muted sp',style:{fontSize:15}},'Devam etmek için dokun'),h(Btn,{cls:'sm',onClick:()=>setN(STORY.length)},'ATLA'))))}
+
+function Hub({s,d}){const p=s.player;
+ return h('div',{className:'scr',style:{paddingBottom:76}},
+  h('div',{className:'panel row'},h(Portrait,{cls:p.cls,size:76}),
+   h('div',{className:'sp stack',style:{gap:6}},h('div',{className:'row'},h('h3',{style:{fontSize:18,color:'var(--gold2)'}},p.name),h('span',{className:'sp'}),h('span',{className:'muted',style:{fontFamily:'Cinzel,serif',fontSize:13}},'Sv. '+p.level)),
+    h(Bar,{v:p.hp,max:p.maxHp,color:'#9a1f1f'}),h(Bar,{v:p.mp,max:p.maxMp,color:'#4a6fb8'}),h(Bar,{v:p.xp,max:p.xpNext,color:'#b8893a'}))),
+  h('div',{className:'panel',style:{marginTop:12,minHeight:120,background:'linear-gradient(rgba(14,11,8,.55),rgba(14,11,8,.95)),radial-gradient(90% 100% at 50% 0,#4a2a1a,#0c0a08)'}},
+   h('div',{style:{fontFamily:'Cinzel,serif',fontSize:12,color:'var(--dim)'}},'Bölge'),h('h2',{style:{fontSize:24,color:'var(--ash)',margin:'2px 0 4px'}},REGION.n),h('div',{className:'muted'},REGION.d),
+   h('div',{style:{marginTop:10}},h(Btn,{cls:'sm',onClick:()=>d({t:'omen'})},'UFKU GÖZLE'))),
+  h('div',{className:'panel',style:{marginTop:12,borderColor:'var(--gold)'}},h('div',{style:{fontFamily:'Cinzel,serif',fontSize:12,color:'var(--gold2)'}},'Ana görev'),h('h3',{style:{fontSize:18,margin:'2px 0 4px'}},'Kırık Mühür'),h('div',{className:'muted'},'Kül Vadisi’nin kalıntılarını incele ve mührün kırılış nedenini bul.')),
+  h('div',{className:'row',style:{marginTop:12}},['Envanter','Yetenekler','Harita'].map(t=>h('div',{key:t,className:'tile sp','aria-disabled':true},h('span',null,t),h('span',{style:{fontSize:10,fontWeight:400}},'Henüz açılmadı')))))}
+
+function Char({s}){const p=s.player;const c=CLASSES[p.cls];
+ return h('div',{className:'scr',style:{paddingBottom:76}},
+  h('div',{style:{textAlign:'center'}},h(Portrait,{cls:p.cls,size:140}),h('h2',{style:{color:'var(--gold2)',marginTop:8}},p.name),h('div',{className:'muted'},c.n+' · Seviye '+p.level)),
+  h('div',{className:'panel stack',style:{marginTop:14}},
+   h(Bar,{label:'Deneyim',v:p.xp,max:p.xpNext,color:'#b8893a'}),
+   ['hp','mp','atk','def','agi','crit'].map(k=>h(Bar,{key:k,label:STAT_LABEL[k],v:k==='hp'?p.maxHp:k==='mp'?p.maxMp:p[k],max:MAXS[k],color:k==='hp'?'#9a1f1f':k==='mp'?'#4a6fb8':'linear-gradient(90deg,#7a5a22,#e0b765)'}))),
+  h('div',{className:'row panel',style:{marginTop:12}},h('span',{className:'sp'},'Yetenek puanı'),h('b',null,p.points),h('span',{style:{width:16}}),h('span',null,'Altın'),h('b',null,p.gold)))}
+
+function Settings({s,d}){
+ return h('div',{className:'scr',style:{paddingBottom:s.player?76:18}},
+  h('h2',{style:{color:'var(--gold2)',textAlign:'center',marginBottom:14}},'Ayarlar'),
+  h('div',{className:'panel stack'},
+   h('div',{className:'row'},h('div',{className:'sp'},h('div',null,'Sakin mod'),h('div',{className:'muted',style:{fontSize:15}},'Kül, sis ve nabız animasyonlarını kapatır.')),h(Btn,{cls:'sm','aria-pressed':s.settings.calm,onClick:()=>d({t:'set',p:{calm:!s.settings.calm}})},s.settings.calm?'AÇIK':'KAPALI')),
+   h('div',{className:'muted',style:{fontSize:15}},store.persistent?'Kayıtlar bu cihazda kalıcı olarak saklanır.':'Kalıcı depolama kapalı: kayıtlar yalnızca bu oturumda tutulur ve sayfa yenilenince kaybolur.')),
+  !s.player&&h('div',{style:{marginTop:16}},h(Btn,{onClick:()=>d({t:'go',screen:'title'})},'ANA MENÜ')))}
+
+function App(){const[s,d]=useReducer(reduce,undefined,init);
+ const saveFail=useRef(false);
+ useEffect(()=>{if(s.player&&s.slot){if(!writeSlot(s.slot,s)&&!saveFail.current){saveFail.current=true;d({t:'toast',m:'Kalıcı kayıt yazılamadı; ilerleme yalnızca bu oturumda tutuluyor.'})}}},[s.player,s.step]);
+ useEffect(()=>{if(!s.toast)return;const t=setTimeout(()=>d({t:'toast',m:null}),3800);return()=>clearTimeout(t)},[s.toast]);
+ const inGame=s.player&&['hub','char','settings'].includes(s.screen);
+ const V={title:Title,create:Create,slots:Slots,story:Story,hub:Hub,char:Char,settings:Settings}[s.screen];
+ const nav=[['hub','Merkez','◈'],['char','Karakter','♞'],['settings','Ayarlar','⚙']];
+ return h('div',{className:'app'+(s.settings.calm?' calm':'')},
+  h(Atmos),h(V,{key:s.screen,s,d}),
+  inGame&&h('nav',{className:'nav'},nav.map(([k,l,i])=>h('button',{key:k,'aria-current':s.screen===k?'page':undefined,onClick:()=>d({t:'go',screen:k})},h('span',{style:{fontSize:18}},i),l)),h('button',{onClick:()=>d({t:'go',screen:'title'})},h('span',{style:{fontSize:18}},'☗'),'Ana Menü')),
+  s.toast&&h('div',{className:'toast',role:'status'},s.toast))}
+ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+</script>
+</body>
+</html>
